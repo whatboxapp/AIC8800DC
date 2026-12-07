@@ -430,7 +430,7 @@ enum {
 typedef __s64 time64_t;
 #endif
 
-#if (LINUX_VERSION_CODE >= KERNEL_VERSION(7, 1, 0))
+#if (LINUX_VERSION_CODE >= KERNEL_VERSION(7, 0, 0))
 static inline bool cfg80211_rx_spurious_frame_compat(struct net_device *dev, const u8 *addr, gfp_t gfp)
 {
     return cfg80211_rx_spurious_frame(dev, addr, -1, gfp);
