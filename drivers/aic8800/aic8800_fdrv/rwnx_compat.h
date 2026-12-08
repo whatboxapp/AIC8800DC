@@ -23,6 +23,11 @@
 #define _RWNX_COMPAT_H_
 #include <linux/version.h>
 
+/* Keep wireless API checks separate from timer, USB and other kernel APIs. */
+#ifndef AICWF_CFG80211_VERSION_CODE
+#define AICWF_CFG80211_VERSION_CODE LINUX_VERSION_CODE
+#endif
+
 #if LINUX_VERSION_CODE < KERNEL_VERSION(3, 10, 0)
 #error "Minimum kernel version supported is 3.10"
 #endif
@@ -41,7 +46,7 @@
 #define IEEE80211_HE_MAC_CAP3_MAX_AMPDU_LEN_EXP_MASK IEEE80211_HE_MAC_CAP3_MAX_A_AMPDU_LEN_EXP_MASK
 #endif
 
-#if LINUX_VERSION_CODE > KERNEL_VERSION(5, 18, 0)
+#if LINUX_VERSION_CODE > KERNEL_VERSION(5, 15, 60)
 #define IEEE80211_MAX_AMPDU_BUF IEEE80211_MAX_AMPDU_BUF_HE
 #endif
 
@@ -380,6 +385,7 @@ enum {
     rwnx_ops_hw_scan(hw, vif, struct cfg80211_scan_request *req)
 #endif
 
+u16 rwnx_select_txq(struct rwnx_vif *rwnx_vif, struct sk_buff *skb);
 /* NET */
 #if LINUX_VERSION_CODE < KERNEL_VERSION(3, 13, 0)
 #define rwnx_select_queue(dev, skb, sb_dev) \
@@ -428,26 +434,6 @@ enum {
 
 #if LINUX_VERSION_CODE < KERNEL_VERSION(3, 17, 0)
 typedef __s64 time64_t;
-#endif
-
-#if (LINUX_VERSION_CODE >= KERNEL_VERSION(7, 0, 0))
-static inline bool cfg80211_rx_spurious_frame_compat(struct net_device *dev, const u8 *addr, gfp_t gfp)
-{
-    return cfg80211_rx_spurious_frame(dev, addr, -1, gfp);
-}
-static inline bool cfg80211_rx_unexpected_4addr_frame_compat(struct net_device *dev, const u8 *addr, gfp_t gfp)
-{
-    return cfg80211_rx_unexpected_4addr_frame(dev, addr, -1, gfp);
-}
-#else
-static inline bool cfg80211_rx_spurious_frame_compat(struct net_device *dev, const u8 *addr, gfp_t gfp)
-{
-    return cfg80211_rx_spurious_frame(dev, addr, gfp);
-}
-static inline bool cfg80211_rx_unexpected_4addr_frame_compat(struct net_device *dev, const u8 *addr, gfp_t gfp)
-{
-    return cfg80211_rx_unexpected_4addr_frame(dev, addr, gfp);
-}
 #endif
 
 #endif /* _RWNX_COMPAT_H_ */

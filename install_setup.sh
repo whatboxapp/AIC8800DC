@@ -40,6 +40,7 @@ make -C "${SCRIPT_DIR}/drivers/aic8800" install
 # 4. Deploy firmware files
 echo -e "\n\e[33m[4/7] Deploying firmware files to /lib/firmware/...\e[0m"
 mkdir -p /lib/firmware/
+rm -rf /lib/firmware/aic8800D80
 cp -rf "${SCRIPT_DIR}/fw/"* /lib/firmware/
 
 # 5. Deploy udev rules

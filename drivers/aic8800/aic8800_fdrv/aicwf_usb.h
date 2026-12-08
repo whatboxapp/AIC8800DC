@@ -16,15 +16,22 @@
 
 /* USB Device ID */
 #define USB_VENDOR_ID_AIC                0xA69C
-#define USB_VENDOR_ID_AIC_V2             0x368B
+#define USB_VENDOR_ID_TP                 0x2357
 #define USB_VENDOR_ID_TENDA              0x2604
-#define USB_VENDOR_ID_TPLINK             0x2357
+#define USB_VENDOR_ID_TENDA_V2           0x3625
+#define USB_VENDOR_ID_AIC_V2             0x368B
 
+#define USB_PRODUCT_ID_TP               0x014e
+#define USB_PRODUCT_ID_MERCURY          0x014b
+#define USB_PRODUCT_ID_FAST             0x014f
+#define USB_PRODUCT_ID_TP_AIC8800DC     0x0147
+
+#define USB_PRODUCT_ID_TENDA_U11        0x001f
+#define USB_PRODUCT_ID_TENDA_U11_PRO    0x0020
 #ifndef CONFIG_USB_BT
 #define USB_PRODUCT_ID_AIC8800          0x8800
 #define USB_PRODUCT_ID_AIC8801          0x8801
 #define USB_PRODUCT_ID_AIC8800DC        0x88dc
-#define USB_PRODUCT_ID_TPLINK_AIC8800DC 0x0147
 #define USB_PRODUCT_ID_AIC8800DW        0x88dd
 #define USB_PRODUCT_ID_AIC8800D81       0x8d81
 #define USB_PRODUCT_ID_AIC8800D81X2     0x8d91
@@ -32,25 +39,49 @@
 #else
 #define USB_PRODUCT_ID_AIC8801          0x8801
 #define USB_PRODUCT_ID_AIC8800DC        0x88dc
-#define USB_PRODUCT_ID_TPLINK_AIC8800DC 0x0147
+#define USB_PRODUCT_ID_AIC8800DE        0x88de
 #define USB_PRODUCT_ID_AIC8800DW        0x88dd
 #define USB_PRODUCT_ID_AIC8800D81       0x8d81
 #define USB_PRODUCT_ID_AIC8800D41       0x8d41
 #define USB_PRODUCT_ID_AIC8800D81X2     0x8d91
 #define USB_PRODUCT_ID_AIC8800D89X2     0x8d99
-#define USB_PRODUCT_ID_AIC8800FC            0x88df
-#define USB_PRODUCT_ID_AIC8800FC_U2         0x88de
-#define USB_PRODUCT_ID_TENDA                0x0013
-#define USB_PRODUCT_ID_TENDA_U2             0x0014
-#define USB_PRODUCT_ID_AIC8800M80_CUS2     0x8d85
-#define USB_PRODUCT_ID_AIC8800D80_UGREEN   0x8d88
-#define USB_PRODUCT_ID_AIC8800D84          0x8d84
+#define USB_PRODUCT_ID_AIC8800D80N      0x8d45
+#define USB_PRODUCT_ID_AIC8800D80LN     0x8d46
+#define USB_PRODUCT_ID_AIC8800D80WN     0x8d47
+#define USB_PRODUCT_ID_AIC8800D40N      0x8d48
+#define USB_PRODUCT_ID_AIC8800D40LN     0x8d49
+#define USB_PRODUCT_ID_AIC8800D40WN     0x8d4a
+#define USB_PRODUCT_ID_AIC8800DWN       0x8870
+#define USB_PRODUCT_ID_AIC8800DLN       0x8871
+#define USB_PRODUCT_ID_TENDA            0x0013
+#define USB_PRODUCT_ID_TENDA_U2         0x0014
+#define USB_PRODUCT_ID_TENDA_TX1U_NANO  0x0110
+#define USB_PRODUCT_ID_AIC8800FC_CUS1   0x88df
+#define USB_PRODUCT_ID_AIC8800FC_CUS2   0x88E0
+#define USB_PRODUCT_ID_AIC8800FC_CUS3   0x88E1
+#define USB_PRODUCT_ID_AIC8800FC_CUS4   0x88E2
+#define USB_PRODUCT_ID_AIC8800FC_CUS5   0x88E3
+#define USB_PRODUCT_ID_AIC8800FC_CUS6   0x88E5
+
+#define USB_PRODUCT_ID_AIC8800M80_CUS0  0x8D84
+#define USB_PRODUCT_ID_AIC8800M80_CUS1  0x8D83
+#define USB_PRODUCT_ID_AIC8800M80_CUS2  0x8D85
+#define USB_PRODUCT_ID_AIC8800M80_CUS3  0x8D86
+#define USB_PRODUCT_ID_AIC8800D80_UGREEN  0x8D88
+#define USB_PRODUCT_ID_AIC8800M80_CUS4  0x8D89
+#define USB_PRODUCT_ID_AIC8800M80_CUS5  0x8D8A
+#define USB_PRODUCT_ID_AIC8800M80_CUS6  0x8D8C
+#define USB_PRODUCT_ID_AIC8800M80_CUS7  0x8D8B
+#define USB_PRODUCT_ID_AIC8800M80_CUS8  0x8D8D
+#define USB_PRODUCT_ID_AIC8800M80_STEREN 0x8D8E /* Steren COM-8231+ */
 #endif
 
 enum AICWF_IC{
 	PRODUCT_ID_AIC8801	=	0,
 	PRODUCT_ID_AIC8800DC,
 	PRODUCT_ID_AIC8800DW,
+	PRODUCT_ID_AIC8800DLN,
+	PRODUCT_ID_AIC8800D80N,
 	PRODUCT_ID_AIC8800D81,
 	PRODUCT_ID_AIC8800D81X2,
 	PRODUCT_ID_AIC8800D89X2
@@ -199,7 +230,9 @@ int usb_msg_busrx_thread(void *data);
 #endif
 int usb_bustx_thread(void *data);
 int usb_busrx_thread(void *data);
-
+void rwnx_stop_sta_all_queues(void *sta, struct rwnx_hw *rwnx_hw);
+void rwnx_wake_sta_all_queues(void *sta, struct rwnx_hw *rwnx_hw);
+void aicwf_usb_cancel_all_urbs(struct aic_usb_dev *usb_dev);
 
 extern void aicwf_hostif_ready(void);
 
